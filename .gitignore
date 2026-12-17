@@ -1,0 +1,9 @@
+/target
+/data
+/_smoke_data
+_smoke.log
+.env
+# Freebuff Desktop workspace metadata (local tool state)
+/.freebuff
+# Private-build signature extensions (keep the public tree generic)
+src/signatures_local.rs

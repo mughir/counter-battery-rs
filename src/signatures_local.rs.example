@@ -1,0 +1,62 @@
+//! Private-build signature extensions — TEMPLATE.
+//!
+//! Copy this file to `src/signatures_local.rs` (gitignored) in your private
+//! build to extend the fingerprint engine with signatures for your own ARTEX
+//! builds, callback shapes, or hidden-path bait WITHOUT publishing them. The
+//! build script (`build.rs`) detects the file and sets `cfg(signatures_local)`,
+//! which swaps this module in for the empty stub in `src/fingerprint.rs`.
+//!
+//! This is the Rust analog of the Python original's `signatures_local.py`
+//! (EXTRA_RULES / EXTRA_MARKERS / EXTRA_HIDDEN_PATHS). The module must export
+//! exactly these three items — nothing else from the file is used:
+//!
+//!   * `EXTRA_MARKERS`      — extra scanner/crawler marker strings, appended to
+//!                            the base MARKERS and searched across
+//!                            path+query+body+ua.
+//!   * `EXTRA_HIDDEN_PATHS` — extra hidden-file bait paths (lowercase, leading
+//!                            slash), unioned into HIDDEN_FILE_PATHS.
+//!   * `extra_hits(..)`     — the EXTRA_RULES analog: arbitrary predicates over
+//!                            the request facts, returning extra fingerprint
+//!                            Hits. Runs after the base rules, so its hits
+//!                            append to the base set.
+//!
+//! `Hit.name` is `&'static str`, so rule names must be string literals.
+
+use super::{hit, Hit};
+use std::collections::HashMap;
+
+/// Extra marker strings that leak into payloads from your private builds.
+pub const EXTRA_MARKERS: &[&str] = &[
+    // "yourbuild-marker-7f3",
+];
+
+/// Extra hidden-file bait paths (lowercase, leading slash).
+pub const EXTRA_HIDDEN_PATHS: &[&str] = &[
+    // "/.your-build-secret",
+];
+
+/// The EXTRA_RULES analog: return extra Hits for request facts you recognise.
+/// `headers` is already lowercased. Use the crate's `hit(name, weight, detail)`
+/// helper (re-exported above) to build each Hit.
+#[allow(unused_variables)]
+pub fn extra_hits(
+    ua: &str,
+    headers: &HashMap<String, String>,
+    method: &str,
+    path: &str,
+    query: &str,
+    body: &str,
+) -> Vec<Hit> {
+    let mut hits: Vec<Hit> = Vec::new();
+
+    // Example — detect a private ARTEX fork's bespoke header:
+    // if headers.contains_key("x-yourbuild-agent") {
+    //     hits.push(hit(
+    //         "yourbuild-agent-header",
+    //         90,
+    //         "x-yourbuild-agent header (private ARTEX fork)",
+    //     ));
+    // }
+
+    hits
+}
