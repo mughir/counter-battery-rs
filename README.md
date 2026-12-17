@@ -1,5 +1,7 @@
 # ⚡ Counter Battery — Rust port
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A Rust port of [Counter Battery](../counter-battery), *a honeypot that fights
 back*: an unattended `logs.`-style box that LLM-driven pentest agents find
 irresistible, which fingerprints the attacker, logs every request, and (in the
